@@ -1,0 +1,553 @@
+{
+  "name": "game-extension-helper",
+  "displayName": "Game Extension Helper",
+  "description": "A VSCode extension for game development with AI agents for task configuration and asset generation",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gameExtensionHelper.test",
+        "title": "Test Game Extension Helper"
+      },
+      {
+        "command": "gameExtensionHelper.openPanel",
+        "title": "Open Game Extension Helper",
+        "icon": "$(game)"
+      },
+      {
+        "command": "gameExtensionHelper.generateTaskConfig",
+        "title": "Generate Game Task Configuration",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "gameExtensionHelper.manageTaskConfig",
+        "title": "Manage Game Task Configuration",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "gameExtensionHelper.generateGameAsset",
+        "title": "Generate Game Asset",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "gameExtensionHelper.connectBlender",
+        "title": "Connect to Blender",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "gameExtensionHelper.connectCocosCreator",
+        "title": "Connect to Cocos Creator",
+        "icon": "$(game)"
+      },
+      {
+        "command": "gameExtensionHelper.connectAllMCPServers",
+        "title": "Connect to All MCP Servers",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "gameExtensionHelper.createCocosScene",
+        "title": "Create Cocos Creator Scene",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gameExtensionHelper.createCocosNode",
+        "title": "Create Cocos Creator Node",
+        "icon": "$(symbol-node)"
+      },
+      {
+        "command": "gameExtensionHelper.importCocosAsset",
+        "title": "Import Cocos Creator Asset",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "gameExtensionHelper.buildCocosProject",
+        "title": "Build Cocos Creator Project",
+        "icon": "$(package)"
+      },
+      {
+        "command": "gameExtensionHelper.getCocosProjectInfo",
+        "title": "Get Cocos Creator Project Info",
+        "icon": "$(info)"
+      },
+      {
+        "command": "gameExtensionHelper.showProjectAnalysis",
+        "title": "Show Project Analysis",
+        "icon": "$(search)"
+      },
+      {
+        "command": "gameExtensionHelper.executeTaskAction",
+        "title": "Execute Task Action",
+        "icon": "$(play)"
+      },
+      {
+        "command": "gameExtensionHelper.openTaskConfig",
+        "title": "Open Task Configuration",
+        "icon": "$(file-text)"
+      },
+      {
+        "command": "gameExtensionHelper.testImageAiConfig",
+        "title": "Test Image AI Configuration",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "gameExtensionHelper.testVideoAiConfig",
+        "title": "Test Video AI Configuration",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "gameExtensionHelper.testAudioAiConfig",
+        "title": "Test Audio AI Configuration",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "gameExtensionHelper.testVoiceAiConfig",
+        "title": "Test Voice AI Configuration",
+        "icon": "$(megaphone)"
+      },
+      {
+        "command": "gameExtensionHelper.debugConfig",
+        "title": "Debug AI Configuration",
+        "icon": "$(debug)"
+      },
+      {
+        "command": "gameExtensionHelper.runPlatformerDemo",
+        "title": "Run Platformer Game Demo",
+        "icon": "$(game)"
+      },
+      {
+        "command": "gameExtensionHelper.testAllConfigurations",
+        "title": "Test All AI Configurations",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "gameExtensionHelper.testConfigPersistence",
+        "title": "Test Configuration Persistence",
+        "icon": "$(database)"
+      },
+      {
+        "command": "gameExtensionHelper.openAiConfigPanel",
+        "title": "Open AI Configuration Panel",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "gameExtensionHelper.focusAiConfig",
+        "title": "Focus AI Configuration Section",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "gameExtensionHelper.openPanel",
+          "group": "navigation",
+          "when": "resourceExtname == .json || resourceExtname == .js || resourceExtname == .ts"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gameExtensionHelper.generateTaskConfig",
+          "when": "view == gameExtensionHelper.projectView",
+          "group": "navigation"
+        },
+        {
+          "command": "gameExtensionHelper.manageTaskConfig",
+          "when": "view == gameExtensionHelper.projectView",
+          "group": "navigation"
+        },
+        {
+          "command": "gameExtensionHelper.generateGameAsset",
+          "when": "view == gameExtensionHelper.assetView",
+          "group": "navigation"
+        },
+        {
+          "command": "gameExtensionHelper.generateTaskConfig",
+          "when": "view == gameExtensionHelper.taskView",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gameExtensionHelper.openPanel"
+        },
+        {
+          "command": "gameExtensionHelper.generateTaskConfig"
+        },
+        {
+          "command": "gameExtensionHelper.manageTaskConfig"
+        },
+        {
+          "command": "gameExtensionHelper.generateGameAsset"
+        },
+        {
+          "command": "gameExtensionHelper.connectBlender"
+        },
+        {
+          "command": "gameExtensionHelper.connectCocosCreator"
+        },
+        {
+          "command": "gameExtensionHelper.createCocosScene"
+        },
+        {
+          "command": "gameExtensionHelper.createCocosNode"
+        },
+        {
+          "command": "gameExtensionHelper.importCocosAsset"
+        },
+        {
+          "command": "gameExtensionHelper.buildCocosProject"
+        },
+        {
+          "command": "gameExtensionHelper.getCocosProjectInfo"
+        },
+        {
+          "command": "gameExtensionHelper.showProjectAnalysis"
+        },
+        {
+          "command": "gameExtensionHelper.testImageAiConfig"
+        },
+        {
+          "command": "gameExtensionHelper.testVideoAiConfig"
+        },
+        {
+          "command": "gameExtensionHelper.testAudioAiConfig"
+        },
+        {
+          "command": "gameExtensionHelper.testVoiceAiConfig"
+        },
+        {
+          "command": "gameExtensionHelper.runPlatformerDemo"
+        },
+        {
+          "command": "gameExtensionHelper.testAllConfigurations"
+        },
+        {
+          "command": "gameExtensionHelper.testConfigPersistence"
+        },
+        {
+          "command": "gameExtensionHelper.openAiConfigPanel"
+        },
+        {
+          "command": "gameExtensionHelper.focusAiConfig"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gameExtensionHelper.generateTaskConfig",
+          "when": "explorerResourceIsFolder",
+          "group": "gameExtensionHelper"
+        },
+        {
+          "command": "gameExtensionHelper.manageTaskConfig",
+          "when": "explorerResourceIsFolder",
+          "group": "gameExtensionHelper"
+        },
+        {
+          "command": "gameExtensionHelper.generateGameAsset",
+          "when": "resourceExtname == .png || resourceExtname == .jpg || resourceExtname == .jpeg",
+          "group": "gameExtensionHelper"
+        }
+      ]
+    },
+    "views": {
+      "gameExtensionHelper": [
+        {
+          "id": "gameExtensionHelper.projectView",
+          "name": "Project Analysis",
+          "icon": "$(search)"
+        },
+        {
+          "id": "gameExtensionHelper.assetView",
+          "name": "Asset Generator",
+          "icon": "$(symbol-color)"
+        },
+        {
+          "id": "gameExtensionHelper.mcpView",
+          "name": "MCP Integration",
+          "icon": "$(plug)"
+        },
+        {
+          "id": "gameExtensionHelper.taskView",
+          "name": "Task Generator",
+          "icon": "$(settings-gear)"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gameExtensionHelper",
+          "title": "Game Extension Helper",
+          "icon": "$(game)"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Game Extension Helper Configuration",
+      "properties": {
+        "gameExtensionHelper.aiService.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "General AI service endpoint URL (for text generation and other AI tasks)"
+        },
+        "gameExtensionHelper.aiService.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "General AI service API key"
+        },
+        "gameExtensionHelper.aiService.model": {
+          "type": "string",
+          "default": "gpt-4",
+          "description": "General AI service model name",
+          "enum": [
+            "gpt-4",
+            "gpt-4-turbo",
+            "gpt-3.5-turbo",
+            "claude-3",
+            "claude-3-sonnet",
+            "gemini-pro"
+          ],
+          "enumDescriptions": [
+            "GPT-4 - OpenAI's advanced model",
+            "GPT-4 Turbo - OpenAI's high-speed version",
+            "GPT-3.5 Turbo - OpenAI's fast model",
+            "Claude-3 - Anthropic's advanced model",
+            "Claude-3 Sonnet - Anthropic's balanced model",
+            "Gemini Pro - Google's advanced model"
+          ]
+        },
+        "gameExtensionHelper.imageAiService.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Dedicated AI service endpoint URL for image generation (such as DALL-E, Midjourney, Stable Diffusion, etc.)"
+        },
+        "gameExtensionHelper.imageAiService.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for image generation AI service"
+        },
+        "gameExtensionHelper.imageAiService.model": {
+          "type": "string",
+          "default": "dall-e-3",
+          "description": "Image generation model name",
+          "enum": [
+            "dall-e-2",
+            "dall-e-3",
+            "stable-diffusion",
+            "midjourney"
+          ],
+          "enumDescriptions": [
+            "DALL-E 2 - Fast generation, medium quality",
+            "DALL-E 3 - High quality generation, slower",
+            "Stable Diffusion - Open source model, self-deployable",
+            "Midjourney - High artistic quality, requires Discord API"
+          ]
+        },
+        "gameExtensionHelper.videoAiService.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Dedicated AI service endpoint URL for video generation (such as Runway, Pika Labs, Stable Video, etc.)"
+        },
+        "gameExtensionHelper.videoAiService.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for video generation AI service"
+        },
+        "gameExtensionHelper.videoAiService.model": {
+          "type": "string",
+          "default": "runway-gen2",
+          "description": "Video generation model name",
+          "enum": [
+            "runway-gen2",
+            "runway-gen3",
+            "pika-labs",
+            "stable-video"
+          ],
+          "enumDescriptions": [
+            "Runway Gen-2 - High quality video generation",
+            "Runway Gen-3 - Latest version, higher quality",
+            "Pika Labs - Creative video generation",
+            "Stable Video - Open source video generation model"
+          ]
+        },
+        "gameExtensionHelper.audioAiService.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Dedicated AI service endpoint URL for audio generation (such as MusicGen, ElevenLabs, Mubert, etc.)"
+        },
+        "gameExtensionHelper.audioAiService.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for audio generation AI service"
+        },
+        "gameExtensionHelper.audioAiService.model": {
+          "type": "string",
+          "default": "musicgen",
+          "description": "Audio generation model name",
+          "enum": [
+            "musicgen",
+            "musicgen-large",
+            "elevenlabs",
+            "bark",
+            "mubert"
+          ],
+          "enumDescriptions": [
+            "MusicGen - Meta's music generation model",
+            "MusicGen Large - Larger music generation model",
+            "ElevenLabs - High quality speech synthesis",
+            "Bark - Open source speech generation model",
+            "Mubert - AI music creation platform"
+          ]
+        },
+        "gameExtensionHelper.blender.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Blender executable"
+        },
+        "gameExtensionHelper.mcp.serverPort": {
+          "type": "number",
+          "default": 3000,
+          "description": "MCP server port"
+        },
+        "gameExtensionHelper.mcp.servers": {
+          "type": "object",
+          "default": {},
+          "description": "MCP server configurations",
+          "properties": {
+            "blender": {
+              "type": "object",
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "description": "Command to start the MCP server"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Arguments for the MCP server command"
+                },
+                "env": {
+                  "type": "object",
+                  "description": "Environment variables for the MCP server"
+                }
+              }
+            }
+          }
+        },
+        "gameExtensionHelper.mcp.cocosCreator": {
+          "type": "object",
+          "default": {},
+          "description": "Cocos Creator MCP configuration",
+          "properties": {
+            "projectPath": {
+              "type": "string",
+              "description": "Path to Cocos Creator project directory"
+            },
+            "editorPath": {
+              "type": "string",
+              "description": "Path to Cocos Creator editor executable"
+            },
+            "version": {
+              "type": "string",
+              "description": "Cocos Creator version"
+            },
+            "port": {
+              "type": "number",
+              "default": 3001,
+              "description": "Port for Cocos Creator MCP server"
+            }
+          }
+        },
+        "gameExtensionHelper.voiceAiService.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "API endpoint URL for dedicated voice AI service",
+          "examples": [
+            "https://api.elevenlabs.io/v1/text-to-speech",
+            "https://api.bark.com/v1/generate",
+            "https://speech.googleapis.com/v1/text:synthesize"
+          ]
+        },
+        "gameExtensionHelper.voiceAiService.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for dedicated voice AI service"
+        },
+        "gameExtensionHelper.voiceAiService.model": {
+          "type": "string",
+          "default": "elevenlabs",
+          "description": "AI model used for voice generation",
+          "enum": [
+            "elevenlabs",
+            "bark",
+            "azure-cognitive",
+            "google-cloud",
+            "aws-polly"
+          ],
+          "enumDescriptions": [
+            "ElevenLabs - High quality speech synthesis, supports multiple voices",
+            "Bark - Open source speech generation model, supports multiple languages",
+            "Azure Cognitive Services - Microsoft speech service",
+            "Google Cloud Text-to-Speech - Google Cloud speech service",
+            "AWS Polly - Amazon speech synthesis service"
+          ]
+        }
+      }
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "gameExtensionHelper.mcp-servers",
+        "label": "Game Extension Helper MCP Servers"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.101.0",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.25.1",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.8.3",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@google/genai": "^1.10.0",
+    "@types/wav": "^1.0.4",
+    "axios": "^1.6.0",
+    "bufferutil": "^4.0.9",
+    "canvas": "^2.11.2",
+    "cocos-mcp": "^1.0.2",
+    "sharp": "^0.32.0",
+    "utf-8-validate": "^6.0.5",
+    "wav": "^1.0.2",
+    "ws": "^8.14.0"
+  }
+}
